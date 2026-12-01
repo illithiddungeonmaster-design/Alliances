@@ -345,13 +345,14 @@ function logHTML(me){
 function rulesHTML(){
   var tz=st?st.tz:DEFAULT_TZ,ab=tzAbbr(tz,now());
   return '<div class="rules">'+
-  '<h3>Goal</h3><p>Be the last country standing. Every player is assigned a random country, and that flag is your identity for the whole game.</p>'+
+  '<h3>Goal</h3><p>Be the last country standing. Every player is assigned a random country, and that flag is yours for the whole game.</p>'+
+  '<div class="notice"><b>At a glance:</b> each day at '+fmtClock(AP_MIN)+' '+ab+' you gain 1 AP. Spend AP until '+fmtClock(WIN_END)+' '+ab+' to move, sanction, send aid or extend your reach. The map is '+SIZE+' × '+SIZE+'.</div>'+
   '<h3>Codes</h3><ul><li><b>Lobby code</b> (5 characters): share it so friends can find your game.</li><li><b>Player code</b> (15): given to you when you join. Enter it on any device to get back to your country. Keep it private, because anyone with it can play as you.</li><li><b>Master code</b> (20): given to the host who creates the lobby. It unlocks the host controls and the host view.</li></ul>'+
   '<h3>Start</h3><p>Every country begins on a random square of the '+SIZE+' × '+SIZE+' map with <b>3 stability</b>, <b>1 action point (AP)</b> and a <b>reach of 2</b>. Columns are lettered A to '+colL(SIZE-1)+' and rows are numbered 1 to '+SIZE+'.</p>'+
-  '<h3>Time</h3><ul><li>At <b>'+fmtClock(AP_MIN)+' '+ab+'</b> every day, each country still in play automatically gains <b>+1 AP</b>. Unused AP carry over with no cap.</li><li>AP can only be spent in the <b>action window, '+fmtClock(AP_MIN)+' to '+fmtClock(WIN_END)+' '+ab+'</b>. Outside it the map is frozen.</li></ul>'+
+  '<h3>Time</h3><ul><li>At <b>'+fmtClock(AP_MIN)+' '+ab+'</b> every day, each country still in play automatically gains <b>+1 AP</b>. Unused AP carry over with no cap.</li><li>AP can only be spent in the <b>action window, '+fmtClock(AP_MIN)+' to '+fmtClock(WIN_END)+' '+ab+'</b>. Outside it the map is frozen and nothing can be ordered.</li></ul>'+
   '<h3>Orders</h3><table><tr><th>Move (1 AP)</th><td>Step one square in any of 8 directions onto an empty square.</td></tr>'+
-  '<tr><th>Sanction (1 AP)</th><td>Apply pressure to any country within your reach. It loses 1 stability. There is no luck involved. At 0 stability it collapses'+(LOOT?' and its remaining AP pass to you.':'. Its remaining AP are lost.')+'</td></tr>'+
-  '<tr><th>Send aid (1 AP)</th><td>Give 1 of your AP to a country within reach. It costs you that AP. This is how alliances are made.</td></tr>'+
+  '<tr><th>Sanction (1 AP)</th><td>Apply pressure to any country within your reach. It loses 1 stability, with no luck involved. At 0 stability it collapses'+(LOOT?' and its remaining AP pass to you.':'. Its remaining AP are not given to anyone, including you.')+'</td></tr>'+
+  '<tr><th>Send aid (1 AP)</th><td>Give 1 of your AP to a country within reach. The AP leaves your total and joins theirs. This is how alliances are made.</td></tr>'+
   '<tr><th>Extend reach ('+EXTEND_COST+' AP)</th><td>Permanently add +1 to your reach.</td></tr></table>'+
   '<p style="margin-top:6px">Reach counts squares in a square shape, diagonals included. A reach of 2 covers any square up to 2 away in every direction.</p>'+
   '<h3>Fog of war</h3><div class="see"><div><b>Everyone sees</b>Where every country is, every move, which country imposes a final sanction, and which country collapses. These all appear in the log.</div><div><b>Only you see</b>Your own stability, AP, reach and orders. A sanction that does not collapse a country, aid and reach upgrades are shown only to the countries involved.</div></div>'+

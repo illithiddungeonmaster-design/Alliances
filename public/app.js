@@ -207,7 +207,7 @@ function boardHTML(){
     }
   }
   var h='<div class="panel-head"><h2>Map</h2><div class="seg" role="group" aria-label="Map size"><button data-act="zoom" data-v="0" aria-pressed="'+(!zoom)+'">Fit</button><button data-act="zoom" data-v="1" aria-pressed="'+zoom+'">Large</button></div></div>';
-  h+='<div class="boardscroll'+(zoom?' zoom':'')+'"><div class="board" role="group" aria-label="'+SIZE+' by '+SIZE+' map, columns A to '+colL(SIZE-1)+', rows 1 to '+SIZE+'">'+g+'</div></div>';
+  h+='<div class="boardscroll'+(zoom?' zoom':'')+'"><div class="board" style="--n:'+SIZE+'" role="group" aria-label="'+SIZE+' by '+SIZE+' map, columns A to '+colL(SIZE-1)+', rows 1 to '+SIZE+'">'+g+'</div></div>';
   h+='<div class="legend">';
   if(inPlay)h+='<span><i class="key me"></i>You</span><span><i class="key rng"></i>Your reach</span><span><i class="key hot"></i>Country in your reach</span>'+(canMove?'<span><i class="key mv"></i>Click to move</span>':'');
   h+='<span>× Fallen country</span></div>';

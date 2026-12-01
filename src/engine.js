@@ -10,7 +10,7 @@ export const LOGMAX = 400;
  *   winEnd  minute of the day when the action window closes (it opens at apAt)
  *   loot    true: a collapsed country's AP pass to the country that delivered the final sanction; false: they are lost
  */
-export const DEFAULT_CFG = { size: 20, apAt: 18 * 60, winEnd: 20 * 60 + 15, loot: false };
+export const DEFAULT_CFG = { size: 20, apAt: 18 * 60, winEnd: 22 * 60 + 15, loot: false };
 export const LEGACY_CFG = { size: 25, apAt: 20 * 60, winEnd: 22 * 60 + 15, loot: true };
 export const cfgOf = (L) => L.cfg || LEGACY_CFG;
 export const START_STABILITY = 3, START_REACH = 2, EXTEND_COST = 2;

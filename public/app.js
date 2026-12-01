@@ -3,7 +3,7 @@
 /* ---------- constants ---------- */
 /* Game settings. These start as the defaults for new lobbies (fetched from /api/config) and are replaced by the
    lobby's own settings as soon as a lobby is open, so older lobbies keep the rules they were created with. */
-var SIZE=20, AP_MIN=18*60, WIN_END=20*60+15, LOOT=false, START_STABILITY=3, EXTEND_COST=2;
+var SIZE=20, AP_MIN=18*60, WIN_END=22*60+15, LOOT=false, START_STABILITY=3, EXTEND_COST=2;
 function setCfg(c){SIZE=c.size;AP_MIN=c.apAt;WIN_END=c.winEnd;LOOT=!!c.loot}
 function fmtClock(m){var h=Math.floor(m/60),mm=m%60;return ((h+11)%12+1)+':'+String(mm).padStart(2,'0')+' '+(h<12?'am':'pm')}
 var TZS=[['America/Chicago','Central US (Chicago)'],['America/New_York','Eastern US (New York)'],['America/Denver','Mountain US (Denver)'],['America/Los_Angeles','Pacific US (Los Angeles)'],['UTC','UTC'],['Europe/London','United Kingdom (London)'],['Europe/Berlin','Central Europe (Berlin)'],['Asia/Kolkata','India (Kolkata)'],['Asia/Tokyo','Japan (Tokyo)'],['Australia/Sydney','Australia (Sydney)']];

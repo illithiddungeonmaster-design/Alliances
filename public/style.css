@@ -63,10 +63,10 @@ button:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px s
 
 /* board */
 .boardscroll{overflow:auto;border-radius:6px}
-.board{display:grid;grid-template-columns:20px repeat(20,minmax(0,1fr));gap:1px; ...}
-.zoom .board{width:840px;max-width:none;margin:0}
-.lab{background:var(--surface-2);color:var(--ink-2);font:500 10px/1 var(--font-mono);display:flex;align-items:center;justify-content:center;min-height:0;overflow:hidden}
-@media (max-width:520px){.lab{font-size:8px}.board{grid-template-columns:16px repeat(20,minmax(0,1fr))}}
+.board{--n:20;--lab:22px;--step:36px;display:grid;grid-template-columns:var(--lab) repeat(var(--n),minmax(0,1fr));gap:1px;background:var(--cell-line);border:1px solid var(--cell-line);width:100%;max-width:calc(var(--lab) + var(--n) * var(--step));margin:0 auto}
+.zoom .board{--step:44px;width:calc(var(--lab) + var(--n) * var(--step));max-width:none;margin:0}
+.lab{background:var(--surface-2);color:var(--ink-2);font:500 11px/1 var(--font-mono);display:flex;align-items:center;justify-content:center;min-height:0;min-width:0;overflow:hidden;user-select:none}
+@media (max-width:520px){.board{--lab:18px}.lab{font-size:8px}}
 .cell{background:var(--board);aspect-ratio:1;position:relative;padding:0;border:0;border-radius:0;display:block;min-width:0}
 .cell.rng{background:linear-gradient(var(--range),var(--range)),var(--board)}
 button.cell.mv{background:linear-gradient(var(--accent-soft),var(--accent-soft)),var(--board)}

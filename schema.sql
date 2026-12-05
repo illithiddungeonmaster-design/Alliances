@@ -1,0 +1,23 @@
+CREATE TABLE IF NOT EXISTS lobbies (
+  code TEXT PRIMARY KEY,
+  version INTEGER NOT NULL,
+  updated INTEGER NOT NULL,
+  data TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS lobbies_updated ON lobbies(updated);
+CREATE TABLE IF NOT EXISTS limits (
+  k TEXT PRIMARY KEY,
+  n INTEGER NOT NULL,
+  exp INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS chat (
+  lobby TEXT NOT NULL,
+  id INTEGER NOT NULL,
+  t INTEGER NOT NULL,
+  f TEXT,
+  s TEXT NOT NULL,
+  r TEXT,
+  x TEXT,
+  sys TEXT,
+  PRIMARY KEY (lobby, id)
+);
